@@ -30,6 +30,7 @@
   * [example list for Python project](https://github.com/camptocamp/c2cciutils/blob/master/.pre-commit-config.yaml).
 * [Snyk](https://snyk.io/) Security scanner, [SonarCloud](https://www.sonarsource.com/products/sonarcloud/) can also be used to find many types (security, bug, code style, ...) in the code, but he gets many false positives...
 * [Chart Releaser](https://github.com/helm/chart-releaser) to publish the HELM charts.
+* [initialise-gopass-summon-action](https://github.com/camptocamp/initialise-gopass-summon-action/) GitHub action to instantiate Gopass the CI password store, and auto login to some sites (Docker hub, PyPI, NPM).
 
 ## Supported language
 
