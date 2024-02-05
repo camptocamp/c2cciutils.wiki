@@ -29,6 +29,7 @@
   * [hooks](https://github.com/sbrunner/hooks) especially to update the copyright if you need it in all the files.
   * [example list for Python project](https://github.com/camptocamp/c2cciutils/blob/master/.pre-commit-config.yaml).
 * [Snyk](https://snyk.io/) Security scanner, [SonarCloud](https://www.sonarsource.com/products/sonarcloud/) can also be used to find many types (security, bug, code style, ...) in the code, but he gets many false positives...
+* [Chart Releaser](https://github.com/helm/chart-releaser) to publish the HELM charts.
 
 ## Supported language
 
