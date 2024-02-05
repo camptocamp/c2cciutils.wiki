@@ -6,6 +6,7 @@
 * Have message well formatted for GitHub.
 * Be able to audit the stabilization branch.
 * Trigger a rebuild when a dpkg package is updated.
+* Trigger the deployment (ArgoCD) repository when a Docker image is published.
 
 ## The global environment goal
 
@@ -15,6 +16,7 @@
 * Have the stabilization without any fixable CVE (in the dependency) (including the dpkg packages present in the Docker images).
 * Have a changelog in the releases.
 * Apply the patch updates on the stabilization branches.
+* Assure that the security fix are safely pushed in production.
 
 ## The project environment we use
 
@@ -42,3 +44,19 @@ With Snyk we:
 * Monitor the code (send to the Snyk website).
 * Monitor the published images  (send to the Snyk website).
 * Audit the dependency, propose a pull request if possible, raise an error if there is some fixable CVE.
+
+## Project shape
+
+Major managed projects are "application" projects with one master branch and some stabilization branches (supported released versions).
+
+Some managed projects are "project" projects with e.g. one `int` and one `prod` branches.
+
+We consider the pull requests as the features branch, and a Docker image will be published with the pull request number.
+
+## Publish strategy
+
+By default, the Docker images will be published on the pull request, the stabilization branches, the tags.
+
+By default, the Python and HELM packages will be published only on the tags.
+
+
