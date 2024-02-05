@@ -2,7 +2,7 @@
 
 * Be able to publish from a commit on a branch or from a tag.
 * Print useful information in the CI.
-* Offer a tool to print the Docker (compose) logs.
+* Offer a tool to print the Docker (compose) and Kubernetes Pods logs.
 * Have message well formatted for GitHub.
 * Be able to audit the stabilization branch.
 * Trigger a rebuild when a dpkg package is updated.
