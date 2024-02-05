@@ -66,8 +66,8 @@ By default, the Python and HELM packages will be published only on the tags.
 
 ## Secrets
 
-If gopass is not present, the required secrets are got from the `GITHUB_TOKEN` and `SNYK_TOKEN`.
+If `gopass` is not present, the required secrets are got from the `GITHUB_TOKEN` and `SNYK_TOKEN`.
 
-`c2cciutils` will not manage the login to the Docker registries, to pypi and to NPM.
+`c2cciutils` will not manage the login to the Docker registries, to PyPI and to NPM, this can be done by `initialise-gopass-summon-action` or it should be done manually.
 
 
