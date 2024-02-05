@@ -64,4 +64,10 @@ By default, the Docker images will be published on the pull request, the stabili
 
 By default, the Python and HELM packages will be published only on the tags.
 
+## Secrets
+
+If gopass is not present, the required secrets are got from the `GITHUB_TOKEN` and `SNYK_TOKEN`.
+
+`c2cciutils` will not manage the login to the Docker registries, to pypi and to NPM.
+
 
