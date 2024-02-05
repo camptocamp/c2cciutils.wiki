@@ -31,6 +31,9 @@
 * [Snyk](https://snyk.io/) Security scanner, [SonarCloud](https://www.sonarsource.com/products/sonarcloud/) can also be used to find many types (security, bug, code style, ...) in the code, but he gets many false positives...
 * [Chart Releaser](https://github.com/helm/chart-releaser) to publish the HELM charts.
 * [initialise-gopass-summon-action](https://github.com/camptocamp/initialise-gopass-summon-action/) GitHub action to instantiate Gopass the CI password store, and auto login to some sites (Docker hub, PyPI, NPM).
+* [Prospector](https://pypi.org/project/prospector/) Used to run at one time Pylint, Mypy, Bandit, ...
+  * [base](https://pypi.org/project/prospector-profile-utils/).
+  * [duplicated](https://pypi.org/project/prospector-profile-duplicated/) Remove duplicated checks with Black, isort or internal.
 
 ## Supported language
 
