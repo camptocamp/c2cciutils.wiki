@@ -26,6 +26,6 @@
 * [pre-commit](https://pre-commit.com/index.html) to apply formation, fixes, code generation, quick checks.
   * [hooks](https://github.com/sbrunner/hooks) especially to update the copyright if you need it in all the files.
   * [example list for Python project](https://github.com/camptocamp/c2cciutils/blob/master/.pre-commit-config.yaml)
-* [Snyk](https://snyk.io/) Security scanner.
+* [Snyk](https://snyk.io/) Security scanner, [SonarCloud](https://www.sonarsource.com/products/sonarcloud/) can also be used to find many types (security, bug, codestyle, ...) in the code, but he gets many false positives...
 
 
