@@ -207,3 +207,11 @@ RUN --mount=type=cache,target=/root/.cache \
 FROM base AS run
     ...
 ```
+
+With the `requirements.txt` with:
+```
+poetry==1.2.1
+poetry-plugin-export==1.1.0
+poetry-dynamic-versioning[plugin]==0.19.0
+poetry-plugin-tweak-dependencies-version==1.0.0
+```
