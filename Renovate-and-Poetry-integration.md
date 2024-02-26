@@ -152,7 +152,11 @@ default = "present"
 ```
 
 `poetry-dynamic-versioning` is used to by able to publish the package with a tag without having to update the version in the package description.
+This works because c2cciutils set the following environment variable to create the published package:
+- `VERSION`: the published version type.
+- `VERSION_TYPE`: the version type `version_tag`, `version_branch`, `feature_branch`, `feature_tag` (for pull request).
+- `IS_MASTER`: if we are on the default branch (`TRUE` or `FALSE`).
 
-`poetry-dynamic-versioning` is used to be able to do not pin exact version of the dependency, with this configuration we just require the dependency, but the plugin is relay flexible, see plugin documentation for more details.
+`poetry-plugin-tweak-dependencies-version` is used to be able to do not pin exact version of the dependency, with this configuration we just require the dependency, but the plugin is relay flexible, see plugin documentation for more details.
 
 `poetry-plugin-drop-python-upper-constraint` is used because to be able to do the lock poetry requires an upper python version, but usually, we don't want to limit it in the published version.
