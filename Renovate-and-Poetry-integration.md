@@ -160,3 +160,50 @@ This works because c2cciutils set the following environment variable to create t
 `poetry-plugin-tweak-dependencies-version` is used to be able to do not pin exact version of the dependency, with this configuration we just require the dependency, but the plugin is relay flexible, see plugin documentation for more details.
 
 `poetry-plugin-drop-python-upper-constraint` is used because to be able to do the lock poetry requires an upper python version, but usually, we don't want to limit it in the published version.
+
+### Dockerfile
+
+Common integration in the `Dockerfile`.
+
+```Dockerfile
+FROM ubuntu:22.04 AS base-all
+LABEL maintainer Camptocamp "info@camptocamp.com"
+SHELL ["/bin/bash", "-o", "pipefail", "-cux"]
+
+RUN --mount=type=cache,target=/var/lib/apt/lists --mount=type=cache,target=/var/cache \
+    sed -i '/-backports /d' /etc/apt/sources.list \
+    && apt-get update \
+    && apt-get install --yes --no-install-recommends python3-pip binutils
+
+# Used to convert the locked packages by poetry to pip requirements format
+# We don't directly use `poetry install` because it force to use a virtual environment.
+FROM base-all as poetry
+
+# Install Poetry
+WORKDIR /tmp
+COPY requirements.txt ./
+RUN --mount=type=cache,target=/root/.cache \
+    python3 -m pip install --disable-pip-version-check --requirement=requirements.txt
+
+# Do the conversion
+COPY poetry.lock pyproject.toml ./
+ENV POETRY_DYNAMIC_VERSIONING_BYPASS=0.0.0
+RUN poetry export --extras=checks --extras=publish --extras=audit --extras=version --output=requirements.txt \
+    && poetry export --with=dev --output=requirements-dev.txt
+
+# Base, the biggest thing is to install the Python packages
+FROM base-all as base
+
+RUN --mount=type=cache,target=/root/.cache \
+    --mount=type=bind,from=poetry,source=/tmp,target=/poetry \
+    python3 -m pip install --disable-pip-version-check --no-deps --requirement=/poetry/requirements.txt
+
+FROM base AS dev
+
+RUN --mount=type=cache,target=/root/.cache \
+    --mount=type=bind,from=poetry,source=/tmp,target=/poetry \
+    python3 -m pip install --disable-pip-version-check --no-deps --requirement=/poetry/requirements-dev.txt
+
+FROM base AS run
+    ...
+```
