@@ -112,11 +112,11 @@ By the way, this line is used by VSCode to add some documentation and validation
 
 ## Poetry integration
 
-I want to pin all the dependency, then with this requirement the `requirement.txt` is not a good chose...
+I want to pin all the dependency, then with this requirement the `requirement.txt` is not a good choice...
 
 I try to use Pipenv, but I get many issue during the lock (and also Renovate).
 
-Finally, I use Poetry that I found that a relay good chose, and I like the `--no-update` option to apply a security fix on a stabilization branch :-).
+Finally, I use Poetry that I found that a really good choice, and I like the `--no-update` option to apply a security fix on a stabilization branch :-).
 
 I use it with the following plugin's configuration to have a good integration:
 
@@ -157,7 +157,7 @@ This works because c2cciutils set the following environment variable to create t
 - `VERSION_TYPE`: the version type `version_tag`, `version_branch`, `feature_branch`, `feature_tag` (for pull request).
 - `IS_MASTER`: if we are on the default branch (`TRUE` or `FALSE`).
 
-`poetry-plugin-tweak-dependencies-version` is used to be able to do not pin exact version of the dependency, with this configuration we just require the dependency, but the plugin is relay flexible, see plugin documentation for more details.
+`poetry-plugin-tweak-dependencies-version` is used to be able to do not pin exact version of the dependency, with this configuration we just require the dependency, but the plugin is really flexible, see plugin documentation for more details.
 
 `poetry-plugin-drop-python-upper-constraint` is used because to be able to do the lock poetry requires an upper python version, but usually, we don't want to limit it in the published version.
 
