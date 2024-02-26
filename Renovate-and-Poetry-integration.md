@@ -1,4 +1,4 @@
-## Common usage of renovate
+## Common usage of Renovate
 
 ### Introduction
 
@@ -110,9 +110,9 @@ By the way, this line is used by VSCode to add some documentation and validation
   ]
 ```
 
-### Poetry
+## Poetry integration
 
-I want to pin all the dependeny, then with this requirement the `requirement.txt` is not a good chose...
+I want to pin all the dependency, then with this requirement the `requirement.txt` is not a good chose...
 
 I try to use Pipenv, but I get many issue during the lock (and also Renovate).
 
