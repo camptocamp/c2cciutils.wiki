@@ -94,7 +94,7 @@ The second, if it's out of sync, he will apply the lock (with the `--no-update` 
 ## Prettier
 JavaScript, HTML, CSS, JSON, YAML, ...
 
-```
+```yaml
   - repo: https://github.com/pre-commit/mirrors-prettier
     rev: v3.1.0
     hooks:
