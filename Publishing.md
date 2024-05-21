@@ -13,11 +13,13 @@ The default publishing is:
 - Close a pull request will delete the related Docker images.
 - Push on the `master` branch will publish the Docker images with the master tag (Publishing a python package is also possible).
 - The version at the last line of the [`SECURITY.md`](https://github.com/camptocamp/c2cciutils/wiki/SECURITY.md) of the `master` branch will also be published using the `latest` tag,
-  this will respect the `tags` present in the configuration
+  this will respect the `tags` present in the configuration.
 - In the [`SECURITY.md`](https://github.com/camptocamp/c2cciutils/wiki/SECURITY.md) file of the `master` branch, we can also add a column `Alternate Tag` to publish the Docker images with another tag,
   this will respect the `tags` present in the configuration (only for Docker).
 
 The Docker images are published on Docker Hub and GitHub Container Registry.
+
+See also the publish part of the [Configuration](https://github.com/camptocamp/c2cciutils/blob/master/config.md).
 
 You can run the publishing locally in dry-run mode:
 
