@@ -28,10 +28,13 @@ Add your project to the [Geo GHCI GitHub application](https://github.com/apps/ge
 - Trigger rebuild, then a dpkg version is updated.
 - Update the dependency against the CVE.
 
+> [!NOTE]
+> Requires to be GitHub organization owner ot application owner, then ask for that on Slack to a GitHub owner like [sbrunner](https://camptocamp.slack.com/team/U4WQVV8JK) or on the channel `#c2c_support_github`.
+
 Add your project in the global secrets named `CI_GPG_PRIVATE_KEY`and `GOPASS_CI_GITHUB_TOKEN`.
 
 > [!NOTE]
-> Thowes tow action requires to be GitHub organization owner, then ask for that on Slack to a GitHub owner like [sbrunner](https://camptocamp.slack.com/team/U4WQVV8JK) or on the channel `#c2c_support_github`.
+> Requires to be GitHub organization owner, then ask for that on Slack to a GitHub owner like [sbrunner](https://camptocamp.slack.com/team/U4WQVV8JK) or on the channel `#c2c_support_github`.
 
 Get the workflow [pull-request-automation.yaml](https://github.com/camptocamp/c2cciutils/blob/master/.github/workflows/pull-request-automation.yaml) to review automatically the CVE, dpkg and Renovate updates.
 
