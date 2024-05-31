@@ -6,6 +6,10 @@ Personally, I always use exact pinning of all the dependency to have better know
 
 To publish a package with non-exact version in the dependency, see Poetry section.
 
+### Integration
+
+Get the workflow [pull-request-automation.yaml](https://github.com/camptocamp/c2cciutils/blob/master/.github/workflows/pull-request-automation.yaml) to review automatically the CVE, dpkg and Renovate updates.
+
 ### Base
 ```json5
   extends: ['config:base'],  
