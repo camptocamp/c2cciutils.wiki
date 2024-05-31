@@ -1,7 +1,7 @@
 ## Introduction
 List of common usage of pre-commit extensions (in `repos` tag).
 
-## Common
+### Common
 
 ```yaml
   - repo: https://github.com/pre-commit/pre-commit-hooks
@@ -17,7 +17,7 @@ List of common usage of pre-commit extensions (in `repos` tag).
       - id: trailing-whitespace
       - id: mixed-line-ending
 ```
-## Secrets
+### Secrets
 Ensure that you don't commit any secret...
 ```yaml
   - repo: https://github.com/pre-commit/pre-commit-hooks
@@ -29,7 +29,7 @@ Ensure that you don't commit any secret...
     hooks:
       - id: ripsecrets
 ```
-## Copyright
+### Copyright
 Useful when you should have the copyright on all the files
 
 ```yaml
@@ -39,7 +39,7 @@ Useful when you should have the copyright on all the files
       - id: copyright
 ```
 
-## Commons CI files checks
+### Commons CI files checks
 
 ```yaml
   - repo: https://github.com/python-jsonschema/check-jsonschema
@@ -60,7 +60,7 @@ Useful when you should have the copyright on all the files
           - github-workflows-require-timeout
 ```
 
-# Poetry
+### Poetry
 
 The first one check that the lock is up-to-date regarding the meta hash.
 The second, if it's out of sync, he will apply the lock (with the `--no-update` option).
@@ -76,7 +76,7 @@ The second, if it's out of sync, he will apply the lock (with the `--no-update` 
         additional_dependencies:
           - poetry==1.7.1 # pypi
 ```
-# Codespell
+### Codespell
 ```yaml
   - repo: https://github.com/codespell-project/codespell
     rev: v2.2.6
@@ -91,7 +91,7 @@ The second, if it's out of sync, he will apply the lock (with the `--no-update` 
         args:
           - --ignore-words=.github/spell-ignore-words.txt
 ```
-## Prettier
+### Prettier
 JavaScript, HTML, CSS, JSON, YAML, ...
 
 ```yaml
@@ -104,7 +104,7 @@ JavaScript, HTML, CSS, JSON, YAML, ...
           - prettier-plugin-sh@0.14.0 # npm
           - prettier-plugin-toml@2.0.1 # npm
 ```
-## Spellcheck
+### Spellcheck
 Check the bash files and Docker files
 ```yaml
   - repo: https://github.com/shellcheck-py/shellcheck-py
@@ -112,7 +112,7 @@ Check the bash files and Docker files
     hooks:
       - id: shellcheck
 ```
-## Git
+### Git
 Check that the git-attribute are respected
 ```yaml
   - repo: https://github.com/jumanjihouse/pre-commit-hooks
@@ -120,7 +120,7 @@ Check that the git-attribute are respected
     hooks:
       - id: git-check
 ```
-## Python
+### Python
 ```yaml
   - repo: https://github.com/asottile/pyupgrade
     rev: v3.15.0
@@ -141,7 +141,7 @@ Check that the git-attribute are respected
     hooks:
       - id: black
 ```
-## JSON schema
+### JSON schema
 Validate against the present in `$schema` os in `# yaml-language-server: $schema=`
 ```yaml
   - repo: https://github.com/sbrunner/jsonschema-validator
