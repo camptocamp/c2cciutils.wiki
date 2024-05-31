@@ -1,9 +1,10 @@
-C2C CI utils is build to be able to publish a project with the following structure:
+## Introduction
+C2C CI utils is built to be able to publish a project with the following structure:
 
 Have stabilization branches named by default `<major>.<minor>`.
 Have tag for the release named by default `<major>.<minor>.<patch>`.
 
-With C2C CI utils you can publish a python package and a Docker image from the same repository.
+With C2C CI utils, you can publish a python package and a Docker image from the same repository.
 
 The default publishing is:
 
@@ -19,7 +20,62 @@ The default publishing is:
 
 The Docker images are published on Docker Hub and GitHub Container Registry.
 
-See also the publish part of the [Configuration](https://github.com/camptocamp/c2cciutils/blob/master/config.md).
+See also the publishing part of the [Configuration](https://github.com/camptocamp/c2cciutils/blob/master/config.md).
+
+## CI integration
+
+`c2cciutils` should be added in `ci/requirements.txt`.
+
+You should create a `ci/dpkg-versions.yaml` file with `{}`:
+```bash
+echo {} > ci/dpkg-versions.yaml
+git add ci/dpkg-versions.yaml
+```
+
+Add your Docker images in `ci/config.yaml` like:
+```yaml
+publish:
+  docker:
+    images:
+      - name: camptocamp/project
+```
+
+You can use this workflow to integrate it in the CI
+
+```yaml
+env:
+  HAS_SECRETS: ${{ secrets.HAS_SECRETS }}
+
+jobs:
+  main:
+    ...
+    steps:
+      # Chechout
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # Get the secrets
+      - uses: camptocamp/initialise-gopass-summon-action@v2
+        with:
+          ci-gpg-private-key: ${{secrets.CI_GPG_PRIVATE_KEY}}
+          github-gopass-ci-token: ${{secrets.GOPASS_CI_GITHUB_TOKEN}}
+          patterns: pypi docker
+        if: env.HAS_SECRETS == 'HAS_SECRETS'
+
+      # Install c2cciutils
+      - run: echo "${HOME}/.local/bin" >> ${GITHUB_PATH}
+      - run: python3 -m pip install --user --requirement=ci/requirements.txt
+
+      ...
+
+      # Publish
+      - name: Publish
+        run: c2cciutils-publish
+        if: env.HAS_SECRETS == 'HAS_SECRETS'
+```
+
+## Run locally
 
 You can run the publishing locally in dry-run mode:
 
