@@ -89,6 +89,9 @@ jobs:
         if: env.HAS_SECRETS == 'HAS_SECRETS'
 ```
 
+> [!NOTE]
+> The `ci/dpkg-versions.yaml` file is managed automatically, the only manual task to do is to remove old distributions wher we uses a new one.
+
 ## Run locally
 
 You can run the publishing locally in dry-run mode:
