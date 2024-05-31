@@ -24,13 +24,11 @@ See also the publishing part of the [Configuration](https://github.com/camptocam
 
 ## CI integration
 
-Add your project to the [Geo GHCI GitHub application](https://github.com/apps/geo-ghci-int)[^github-owner] to manage the security:
+Add your project to the [Geo GHCI GitHub application](https://github.com/apps/geo-ghci-int)[^githubowner] to manage the security:
 - Trigger rebuild, then a dpkg version is updated.
 - Update the dependency against the CVE.
 
-Add your project in the global secrets named `CI_GPG_PRIVATE_KEY`and `GOPASS_CI_GITHUB_TOKEN`[^github-owner].
-
-[^github-owner]: Requires to be GitHub organization owner, then ask for that on Slack to a GitHub owner like [sbrunner](https://camptocamp.slack.com/team/U4WQVV8JK) or on the channel `#c2c_support_github`.
+Add your project in the global secrets named `CI_GPG_PRIVATE_KEY`and `GOPASS_CI_GITHUB_TOKEN`[^githubowner].
 
 Get the workflow [pull-request-automation.yaml](https://github.com/camptocamp/c2cciutils/blob/master/.github/workflows/pull-request-automation.yaml) to review automatically the CVE, dpkg and Renovate updates.
 
@@ -112,3 +110,5 @@ Just create a tag:
 git tag <release>
 git pus origin <tag>
 ```
+
+[^githubowner]: Requires to be GitHub organization owner, then ask for that on Slack to a GitHub owner like [sbrunner](https://camptocamp.slack.com/team/U4WQVV8JK) or on the channel `#c2c_support_github`.
