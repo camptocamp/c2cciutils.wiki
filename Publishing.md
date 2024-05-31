@@ -88,3 +88,23 @@ You can run the publishing locally in dry-run mode:
 ```bash
 GITHUB_REF=... c2cciutils-publish --dry-run ...
 ```
+
+## Create version branch
+
+When we create a new version branch, we should:
+- Add a `backport <version>` label.
+- Update the Renovate base branch.
+- Update the [`SECURITY.md`](https://github.com/camptocamp/c2cciutils/wiki/SECURITY.md).
+- Create the branch :-P
+
+To create all of that, you can also run: `c2cciutils-version --version=<version> [--force]`
+
+Note that didn't create a release
+
+## Create a release
+
+Just create a tag:
+```bash
+git tag <release>
+git pus origin <tag>
+```
