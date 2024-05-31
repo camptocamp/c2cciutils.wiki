@@ -24,6 +24,8 @@ See also the publishing part of the [Configuration](https://github.com/camptocam
 
 ## CI integration
 
+Add your project to the [Geo GHCI GitHub application](https://github.com/apps/geo-ghci-int) to manage the security.
+
 `c2cciutils` should be added in `ci/requirements.txt`.
 
 You should create a `ci/dpkg-versions.yaml` file with `{}`:
