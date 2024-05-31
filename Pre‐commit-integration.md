@@ -5,6 +5,8 @@ List of common usage of pre-commit extensions (in `repos` tag).
 
 [pre-commit.ci](https://pre-commit.ci/) has some limitations (no http request, only Python and JavaScript is supported, no whell dependencies update) It I use Renovate ad CI to do that.
 
+Add your project to the [Geo GHCI GitHub application](https://github.com/apps/geo-ghci-int) to automatically be patched when there is a diff.
+
 Renovate config to update the `additional_dependencies` that should be followed by `# npm` or `# pypi` to determine the data source.
 
 ```json5
