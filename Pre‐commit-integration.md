@@ -1,6 +1,58 @@
 ## Introduction
 List of common usage of pre-commit extensions (in `repos` tag).
 
+## Integrate in the CI
+
+[pre-commit.ci](https://pre-commit.ci/) has some limitations (no http request, only Python and JavaScript is supported, no whell dependencies update) It I use Renovate ad CI to do that.
+
+Renovate config to update the `additional_dependencies` that should be followed by `# npm` or `# pypi` to determine the data source.
+
+```json5
+{
+  regexManagers: [
+    /** Do updates on pre-commit additional dependencies */
+    {
+      fileMatch: ['^\\.pre\\-commit\\-config\\.yaml$'],
+      matchStrings: [" +- '?(?<depName>[^' @=]+)(@|==)(?<currentValue>[^' @=]+)'? # (?<datasource>.+)"],
+    }
+  ]
+}
+```
+
+`pre-commit` suould be added in `ci/requirements.txt.
+
+Workflow:
+```yaml
+      # Checkout
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # Install pre-commit from ci/requirements.txt
+      - run: echo "${HOME}/.local/bin" >> ${GITHUB_PATH}
+      - run: python3 -m pip install --user --requirement=ci/requirements.txt
+
+      # Run pre-commit with cache and patch uploaf for the GHCI GitHub application
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/pre-commit
+          key: pre-commit-${{ hashFiles('.pre-commit-config.yaml') }}
+          restore-keys: "pre-commit-${{ hashFiles('.pre-commit-config.yaml') }}\npre-commit-"
+      - run: pre-commit run --all-files
+        env:
+          SKIP: poetry-lock,pipenv-lock,helm-lock
+      - run: git diff --exit-code --patch > /tmp/pre-commit.patch || true
+        if: failure()
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Apply pre-commit fix.patch
+          path: /tmp/pre-commit.patch
+          retention-days: 1
+        if: failure()
+```
+
+## Common config
+
 ### Common
 
 ```yaml
