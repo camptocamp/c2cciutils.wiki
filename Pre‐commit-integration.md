@@ -19,7 +19,7 @@ Renovate config to update the `additional_dependencies` that should be followed 
 }
 ```
 
-`pre-commit` suould be added in `ci/requirements.txt.
+`pre-commit` should be added in `ci/requirements.txt`.
 
 Workflow:
 ```yaml
