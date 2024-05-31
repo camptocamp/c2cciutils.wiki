@@ -28,6 +28,8 @@ Add your project to the [Geo GHCI GitHub application](https://github.com/apps/ge
 - Trigger rebuild, then a dpkg version is updated.
 - Update the dependency against the CVE.
 
+Get the workflow [pull-request-automation.yaml](https://github.com/camptocamp/c2cciutils/blob/master/.github/workflows/pull-request-automation.yaml) to review automatically the CVE, dpkg and Renovate updates.
+
 `c2cciutils` should be added in `ci/requirements.txt`.
 
 You should create a `ci/dpkg-versions.yaml` file with `{}`:
