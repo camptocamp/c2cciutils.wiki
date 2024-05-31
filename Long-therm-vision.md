@@ -19,6 +19,6 @@ The workflow `pull-request-automation.yaml` will be kept, what he does can't be 
 Publishing:
 - GitHub package: can be done with the standard token using the `permissions`.`package`: `write`.
 - pypi: see: [Configuring OpenID Connect in PyPI](https://docs.github.com/en/actions/deployment/security-hardening-your-deployments/configuring-openid-connect-in-pypi).
-- [npm](https://www.npmjs.com/) and [DockerHub](https://hub.docker.com/) **can be an issue**
+- [npm](https://www.npmjs.com/) and [DockerHub](https://hub.docker.com/) **can be an issue**, if it's relay required, we can publish only to GitHub package.
 
 
