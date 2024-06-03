@@ -23,7 +23,9 @@ Publishing packages without any secrets:
 - [npm](https://www.npmjs.com/) and [DockerHub](https://hub.docker.com/) **can be an issue**, if it's relay required, we can publish only to GitHub package.
 
 Notification:
-I plan to remove the notification to the argocd repository and replace it by a notification on the repository itself,
+Notification can become obsolet by e.-g. https://github.com/argoproj-labs/argocd-image-updater
+
+If not, I plan to remove the notification to the argocd repository and replace it by a notification on the repository itself,
 The notification will be caught by the GitHub application,
 And the application will notify the argocd repositories that a new Docker image is published.
 
