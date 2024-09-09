@@ -76,7 +76,7 @@ Step used to initialize gopass:
 
 Get the workflow [pull-request-automation.yaml](https://github.com/camptocamp/c2cciutils/blob/master/.github/workflows/pull-request-automation.yaml) to review automatically the CVE, dpkg and Renovate updates.
 
-### Publishing Docker image
+### Docker image
 
 You should create a `ci/dpkg-versions.yaml` file with `{}`:
 ```bash
@@ -92,7 +92,7 @@ publish:
       - name: camptocamp/project
 ```
 
-### Publishing Docker image
+### Publishing
 
 `c2cciutils` should be added in `ci/requirements.txt`.
 
