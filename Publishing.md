@@ -31,14 +31,52 @@ Add your project to the [Geo GHCI GitHub application](https://github.com/apps/ge
 > [!NOTE]
 > Requires to be GitHub organization owner ot application owner, then ask for that on Slack to a GitHub owner like [sbrunner](https://camptocamp.slack.com/team/U4WQVV8JK) or on the channel `#c2c_support_github`.
 
+There are different ways to be able to publish an artifact:
+- Directly with the GitHub Token, possible for anything that's on GitHub (Release, Docker images, ...)
+- Using OpenID connect (OIDC), possible to publish on PyPI.
+- Using other credentials available on gopass.
+
+### GitHub token
+
+To be able to publish on GitHub Packages using the GitHub Token, you need the following permission in your workflow job:
+
+```
+permissions:
+  package: write
+```
+
+### OpenID connect (OIDC)
+
+From version 1.7 you can publish on PyPI without any additional credentials, for that, you need the following permission in your workflow job:
+
+```
+permissions:
+  id-token: write
+```
+
+### Credentials from gopass
+
 Add your project in the global secrets named `CI_GPG_PRIVATE_KEY`and `GOPASS_CI_GITHUB_TOKEN`.
 
 > [!NOTE]
 > Requires to be GitHub organization owner, then ask for that on Slack to a GitHub owner like [sbrunner](https://camptocamp.slack.com/team/U4WQVV8JK) or on the channel `#c2c_support_github`.
 
+Step used to initialize gopass:
+```yaml
+      # Get the secrets
+      - uses: camptocamp/initialise-gopass-summon-action@v2
+        with:
+          ci-gpg-private-key: ${{secrets.CI_GPG_PRIVATE_KEY}}
+          github-gopass-ci-token: ${{secrets.GOPASS_CI_GITHUB_TOKEN}}
+          patterns: pypi docker
+        if: env.HAS_SECRETS == 'HAS_SECRETS'
+```
+
+### Pull request automation workflow
+
 Get the workflow [pull-request-automation.yaml](https://github.com/camptocamp/c2cciutils/blob/master/.github/workflows/pull-request-automation.yaml) to review automatically the CVE, dpkg and Renovate updates.
 
-`c2cciutils` should be added in `ci/requirements.txt`.
+### Publishing Docker image
 
 You should create a `ci/dpkg-versions.yaml` file with `{}`:
 ```bash
@@ -54,6 +92,10 @@ publish:
       - name: camptocamp/project
 ```
 
+### Publishing Docker image
+
+`c2cciutils` should be added in `ci/requirements.txt`.
+
 You can use this workflow to integrate it in the CI
 
 ```yaml
@@ -63,19 +105,12 @@ env:
 jobs:
   main:
     ...
-    steps:
-      # Chechout
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
-      # Get the secrets
-      - uses: camptocamp/initialise-gopass-summon-action@v2
-        with:
-          ci-gpg-private-key: ${{secrets.CI_GPG_PRIVATE_KEY}}
-          github-gopass-ci-token: ${{secrets.GOPASS_CI_GITHUB_TOKEN}}
-          patterns: pypi docker
-        if: env.HAS_SECRETS == 'HAS_SECRETS'
+    permissions:
+      ...
+
+    steps:
+      ...
 
       # Install c2cciutils
       - run: echo "${HOME}/.local/bin" >> ${GITHUB_PATH}
