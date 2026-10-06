@@ -22,6 +22,65 @@ The Docker images are published on Docker Hub and GitHub Container Registry.
 
 See also the publishing part of the [Configuration](https://github.com/camptocamp/c2cciutils/blob/master/config.md).
 
+## Publishing with tag-publish
+
+The publishing is now done with [tag-publish](https://github.com/camptocamp/tag-publish), it can publish
+Python packages (PyPI), Docker images, Helm charts and npm packages from a tag, a stabilization branch,
+a feature branch or a pull request, without secrets (GitHub OIDC and `GITHUB_TOKEN`).
+
+> [!NOTE]
+> The `c2cciutils-publish` flow described below is the legacy way, the new projects should use `tag-publish`.
+
+Set the permissions, install the package with **only the extras you need** (this reduces the attack surface
+of the publishing jobs), and run the publishing:
+
+```yaml
+permissions:
+  # To publish Docker images on GHCR, npm packages and Helm charts on OCI registry
+  packages: write
+  # To publish Python packages using OIDC and for cosign keyless signing
+  id-token: write
+  # To publish Helm charts (chart-releaser) and send repository dispatch notifications
+  contents: write
+```
+
+```yaml
+      - name: Install tag-publish
+        run: pip install 'tag-publish[docker,helm]'
+
+      - name: Publish
+        run: tag-publish
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+```
+
+### Extras
+
+A plain `pip install tag-publish` installs only the core dependencies (`PyYAML`, `security-md`, `githubkit`).
+If a publishing is configured in `.github/publish.yaml` but the corresponding extra is missing, the command
+fails with an explicit error before any side effect:
+`::error::Missing optional dependencies: ..., install tag-publish with: pip install tag-publish[<extra>]`.
+
+| Extra        | Kind of publishing                  | Dependencies                                        |
+| ------------ | ----------------------------------- | --------------------------------------------------- |
+| `pypi`       | Python packages to PyPI             | `requests`, `twine`, `id` (OIDC trusted publishing) |
+| `docker`     | Docker images (dpkg audit)          | `debian-inspector`                                  |
+| `helm`       | Helm charts (GitHub/OCI)            | `applications-download` (chart-releaser, cosign)    |
+| `new`        | `tag-publish-new` command           | `multi-repo-automation`, `ruamel-yaml`              |
+| `validation` | `.github/publish.yaml` validation   | `jsonschema-validator-new`                          |
+
+Notes:
+
+- The Node (npm) publishing and the repository dispatch need no extra, they only use the `npm` CLI and the core `githubkit`.
+- Without the `validation` extra the schema validation of `.github/publish.yaml` is skipped with a warning.
+- Install several extras at once: `pip install 'tag-publish[pypi,docker,helm]'`.
+
+The configuration file is `.github/publish.yaml`, see the
+[tag-publish README](https://github.com/camptocamp/tag-publish#configuration).
+
+To create a new stabilization branch, use `tag-publish-new --version=<version>` (requires the `new` extra),
+see the [tag-publish README](https://github.com/camptocamp/tag-publish#new-stabilization-branch).
+
 ## CI integration
 
 Add your project to the [Geo GHCI GitHub application](https://github.com/apps/geo-ghci-int) to manage the security:
