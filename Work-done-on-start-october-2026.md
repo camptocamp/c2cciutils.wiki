@@ -30,7 +30,8 @@ TODO next:
 - GeoMapFish demo upgrade procedure shouldn't use the bot user anymore,
 - ghci should copy tags on backport,
 - Many token attached the the bot account: [c2c-bot-gis-ci-2)](https://github.com/c2c-bot-gis-ci-2),
-- Fore me: evaluate consequences of removing write access on ci, pull request and push, I probably should write a script that do and logs the actions with my personal GitHub tocken (gh),
+- Use an organization fine gran token in argocd instead of a got account token to pull the private images in ArgoCD, 
+- Fore me: evaluate consequences of removing write access on ci, pull request and push, I probably should write a script that do and logs the actions with my personal GitHub token (gh),
 - Fore me: reduce allowed actions of my gh command.
 
 
