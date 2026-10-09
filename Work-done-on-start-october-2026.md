@@ -5,7 +5,7 @@ All the work is done on default and all stabilisation branches.
 - Remove rebuild workflow except on GeoMapFish instance projects.
 - Remove the npm and pypi secret in gc/ci Gopass.
 - Remove many repository that didn't need the GitHub organisation secrets.
-- Rotate the Docker Hub token in Gopass.
+- Rotate the Docker Hub token in Gopass and change the user password.
 - Remove the snyk secret in [gc/ci](https://github.com/camptocamp/geospatial-ci-pass) Gopass.
 
 TODO:
