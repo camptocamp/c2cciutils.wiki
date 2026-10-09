@@ -14,6 +14,7 @@ TODO:
 - Create a separate GitHub token, put it in Gopass projects store, and sync it with ArgoCD.
 
 TODO next:
+- Publish in a separate job to have less permission in the GitHub token present in build, [prototype](https://github.com/camptocamp/docker-tinyows/pull/431).
 - Completely remove the [initialise-gopass-summon-action](https://github.com/camptocamp/initialise-gopass-summon-action/) usage and archive it.
 - Completely remove the [gs/ci](https://github.com/camptocamp/geospatial-ci-pass) secret store.
   - found a solution for Chromatic (Project GitHub secret (ngeo) ), 
