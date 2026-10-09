@@ -10,6 +10,9 @@ All the work is done on default and all stabilisation branches.
 - Create a separate Docker hub token, put it in gopass projects store, and sync it with ArgoCD ([short description](https://github.com/camptocamp/argocd-gs-gmf-apps/wiki/Add-new-GeoMapFish-project#ask-for-the-namespaces)), see [ugsp commit](https://github.com/camptocamp/argocd-gs-ugsp-apps/commit/8028d804acdcec0e5ec2b07dbcb1e2d3322d55c6).
 - Enable release immutability on all projects where it's possible.
 
+Know issue:
+- Publish the int-2-* and prod-2-* branches, [workaround](https://github.com/camptocamp/geogr_ugsp/commit/c08149ae719e9cedc0b32f8794da2cb89432f868).
+
 TODO:
 - Rotate the GitHub token, update in it the [GitHub organisation secrets](https://github.com/organizations/camptocamp/settings/secrets/actions), and in Gopass, and in ArgoCD.
 - Create a separate GitHub token, put it in Gopass projects store, and sync it with ArgoCD.
