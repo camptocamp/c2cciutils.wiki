@@ -22,9 +22,11 @@ TODO next:
 - Completely remove the [initialise-gopass-summon-action](https://github.com/camptocamp/initialise-gopass-summon-action/) usage and archive it.
 - Completely remove the [gs/ci](https://github.com/camptocamp/geospatial-ci-pass) secret store.
   - found a solution for Chromatic (Project GitHub secret (ngeo) ), 
-  - DockerHub ([GitHub organisation secret](https://github.com/organizations/camptocamp/settings/secrets/actions)) and mobe the user name and password to the [gs/project](https://github.com/camptocamp/geospatial-projects-pass) secret store, 
+  - DockerHub ([GitHub organisation secret](https://github.com/organizations/camptocamp/settings/secrets/actions)) and move the user name and password to the [gs/project](https://github.com/camptocamp/geospatial-projects-pass) secret store, 
   - large-secret-passphrase (move it in [gs/project](https://github.com/camptocamp/geospatial-projects-pass) secret store, use one per project?),
   - Transifex (mode then in [gs/project](https://github.com/camptocamp/geospatial-projects-pass) secret store, ans also in Project GitHub secret (ngeo and c2cgeoportl) )
 - Analyse the project that Use the [GitHub organisation secret](https://github.com/organizations/camptocamp/settings/secrets/actions).
 - Completely remove the [initialise-gopass-summon-action](https://github.com/camptocamp/initialise-gopass-summon-action/) usage and archive it.
 - Archive and remove all access to [gs/ci](https://github.com/camptocamp/geospatial-ci-pass) password store,
+- Fore me: evaluate consequences of removing write access on ci, pull request and push, I probably should write a script that do and logs the actions with my personal GitHub tocken (gh).
+- Fore me: reduce allowed actions of my gh command.
