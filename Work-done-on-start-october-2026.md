@@ -29,6 +29,7 @@ TODO next:
 - Completely remove the [initialise-gopass-summon-action](https://github.com/camptocamp/initialise-gopass-summon-action/) usage and archive it.
 - Archive and remove all access to [gs/ci](https://github.com/camptocamp/geospatial-ci-pass) password store,
 - Rework on cross repository notification (should pass throw ghci),
+- GeoMapFish demo upgrade procedure shouldn't use the bot user anymore,
 - ghci should copy tags on backport,
 - Many token attached the the bot account: [c2c-bot-gis-ci-2)](https://github.com/c2c-bot-gis-ci-2),
 - Fore me: evaluate consequences of removing write access on ci, pull request and push, I probably should write a script that do and logs the actions with my personal GitHub tocken (gh),
