@@ -6,7 +6,7 @@ All the work is done on default and all stabilisation branches.
 - Remove the npm and pypi secret in gc/ci Gopass.
 - Remove many repository that didn't need the GitHub organisation secrets.
 - Rotate the Docker Hub token in Gopass.
-- Remove the snyk secret in gc/ci Gopass.
+- Remove the snyk secret in [gc/ci](https://github.com/camptocamp/geospatial-ci-pass) Gopass.
 
 TODO:
 - Update Docker hub secret in ArgoCD.
@@ -14,10 +14,11 @@ TODO:
 
 TODO next:
 - Completely remove the [initialise-gopass-summon-action](https://github.com/camptocamp/initialise-gopass-summon-action/) usage and archive it.
-- Completely remove the gs/ci secret store.
+- Completely remove the [gs/ci](https://github.com/camptocamp/geospatial-ci-pass) secret store.
   - found a solution for Chromatic (Project GitHub secret (ngeo) ), 
   - DockerGub ([GitHub organisation secret](https://github.com/organizations/camptocamp/settings/secrets/actions)), 
   - large-secret-passphrase (move it in gs/project secret store),
-  - Transifex (mode then in gs/project secret store, ans also in Project GitHub secret (ngeo and c2cgeoportl) )
+  - Transifex (mode then in [gs/project](https://github.com/camptocamp/geospatial-projects-pass) secret store, ans also in Project GitHub secret (ngeo and c2cgeoportl) )
 - Analyse the project that Use the [GitHub organisation secret](https://github.com/organizations/camptocamp/settings/secrets/actions).
 - Completely remove the [initialise-gopass-summon-action](https://github.com/camptocamp/initialise-gopass-summon-action/) usage and archive it.
+- Archive and remove all access to [gs/ci](https://github.com/camptocamp/geospatial-ci-pass) password store,
