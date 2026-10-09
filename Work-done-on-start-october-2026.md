@@ -16,7 +16,7 @@ TODO next:
 - Completely remove the [initialise-gopass-summon-action](https://github.com/camptocamp/initialise-gopass-summon-action/) usage and archive it.
 - Completely remove the [gs/ci](https://github.com/camptocamp/geospatial-ci-pass) secret store.
   - found a solution for Chromatic (Project GitHub secret (ngeo) ), 
-  - DockerGub ([GitHub organisation secret](https://github.com/organizations/camptocamp/settings/secrets/actions)), 
+  - DockerHub ([GitHub organisation secret](https://github.com/organizations/camptocamp/settings/secrets/actions)) and mobe the user name and password to the [gs/project](https://github.com/camptocamp/geospatial-projects-pass) secret store, 
   - large-secret-passphrase (move it in gs/project secret store),
   - Transifex (mode then in [gs/project](https://github.com/camptocamp/geospatial-projects-pass) secret store, ans also in Project GitHub secret (ngeo and c2cgeoportl) )
 - Analyse the project that Use the [GitHub organisation secret](https://github.com/organizations/camptocamp/settings/secrets/actions).
