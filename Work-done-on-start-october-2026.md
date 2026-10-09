@@ -1,0 +1,23 @@
+All the work is done on default and all stabilisation branches.
+
+- Migrate publishing from [c2cciutils-publish](https://github.com/camptocamp/c2cciutils) to [tag-publish](https://github.com/camptocamp/tag-publish/) to be able to use OIDC publishing ([example](https://github.com/camptocamp/c2cgeoportal/pull/13395/)).
+- Remove publishing on Docker Hub (that didn't support OIDC Publishing) everywhere except for [docker-mapserver](https://github.com/camptocamp/docker-mapserver) and [docker-qgis-server](https://github.com/camptocamp/docker-qgis-server).
+- Remove rebuild workflow except on GeoMapFish instance projects.
+- Remove the npm and pypi secret in gc/ci Gopass.
+- Remove many repository that didn't need the GitHub organisation secrets.
+- Rotate the Docker Hub token in Gopass.
+- Remove the snyk secret in gc/ci Gopass.
+
+TODO:
+- Update Docker hub secret in ArgoCD.
+- Rotate the GitHub token, update in it the [GitHub organisation secrets](https://github.com/organizations/camptocamp/settings/secrets/actions), and in Gopass, and in ArgoCD.
+
+TODO next:
+- Completely remove the [initialise-gopass-summon-action](https://github.com/camptocamp/initialise-gopass-summon-action/) usage and archive it.
+- Completely remove the gs/ci secret store.
+  - found a solution for Chromatic (Project GitHub secret (ngeo) ), 
+  - DockerGub ([GitHub organisation secret](https://github.com/organizations/camptocamp/settings/secrets/actions)), 
+  - large-secret-passphrase (move it in gs/project secret store),
+  - Transifex (mode then in gs/project secret store, ans also in Project GitHub secret (ngeo and c2cgeoportl) )
+- Analyse the project that Use the [GitHub organisation secret](https://github.com/organizations/camptocamp/settings/secrets/actions).
+- Completely remove the [initialise-gopass-summon-action](https://github.com/camptocamp/initialise-gopass-summon-action/) usage and archive it.
