@@ -9,7 +9,7 @@ All the work is done on default and all stabilisation branches.
 - Remove the snyk secret in [gc/ci](https://github.com/camptocamp/geospatial-ci-pass) Gopass.
 
 TODO:
-- Update Docker hub secret in ArgoCD.
+- Update Docker hub secret in ArgoCD ([short description](https://github.com/camptocamp/argocd-gs-gmf-apps/wiki/Add-new-GeoMapFish-project#ask-for-the-namespaces)).
 - Rotate the GitHub token, update in it the [GitHub organisation secrets](https://github.com/organizations/camptocamp/settings/secrets/actions), and in Gopass, and in ArgoCD.
 
 TODO next:
