@@ -28,5 +28,7 @@ TODO next:
 - Analyse the project that Use the [GitHub organisation secret](https://github.com/organizations/camptocamp/settings/secrets/actions).
 - Completely remove the [initialise-gopass-summon-action](https://github.com/camptocamp/initialise-gopass-summon-action/) usage and archive it.
 - Archive and remove all access to [gs/ci](https://github.com/camptocamp/geospatial-ci-pass) password store,
-- Fore me: evaluate consequences of removing write access on ci, pull request and push, I probably should write a script that do and logs the actions with my personal GitHub tocken (gh).
+- Rework on cross repository notification (should pass throw ghci),
+- ghci should copy tags on backport,
+- Fore me: evaluate consequences of removing write access on ci, pull request and push, I probably should write a script that do and logs the actions with my personal GitHub tocken (gh),
 - Fore me: reduce allowed actions of my gh command.
