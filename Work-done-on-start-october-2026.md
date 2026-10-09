@@ -16,7 +16,7 @@ Know issue:
 - Publish the int-2-* and prod-2-* branches, [workaround](https://github.com/camptocamp/geogr_ugsp/commit/c08149ae719e9cedc0b32f8794da2cb89432f868).
 
 TODO next:
-- Publish in a separate job to have less permission in the GitHub token present in build, [prototype](https://github.com/camptocamp/docker-tinyows/pull/431).
+- Publish in a separate job to have less permission in the GitHub token present in build, [prototype](https://github.com/camptocamp/docker-tinyows/pull/431), don't miss tu update the protections rules.
 - Completely remove the [initialise-gopass-summon-action](https://github.com/camptocamp/initialise-gopass-summon-action/) usage and archive it.
 - Completely remove the [gs/ci](https://github.com/camptocamp/geospatial-ci-pass) secret store.
   - found a solution for Chromatic (Project GitHub secret (ngeo) ), 
