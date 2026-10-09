@@ -31,7 +31,7 @@ TODO next:
 - ghci should copy tags on backport,
 - Many token attached the the bot account: [c2c-bot-gis-ci-2)](https://github.com/c2c-bot-gis-ci-2),
 - Use an organization fine gran token in argocd instead of a got account token to pull the private images in ArgoCD, 
-- Fix https://sonarcloud.io/project/issues?id=camptocamp_c2cgeoportal&open=AaEgolBCthfJMXOdr7jD&pullRequest=13410&s=IMPACT_RANK
+- Fix https://sonarcloud.io/project/issues?id=camptocamp_c2cgeoportal&open=AaEgolBCthfJMXOdr7jD&pullRequest=13410&s=IMPACT_RANK (Ne pas utiliser `${{ github.event.pull_request.title }}` dans les workflow)
 - Fore me: evaluate consequences of removing write access on ci, pull request and push, I probably should write a script that do and logs the actions with my personal GitHub token (gh),
 - Fore me: reduce allowed actions of my gh command.
 
